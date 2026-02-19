@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy Birthday, Roshni 🤍</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --midnight: #060b1a;
+    --deep-blue: #0a1128;
+    --navy: #0d1535;
+    --gold: #c9a84c;
+    --gold-light: #e8c96d;
+    --gold-pale: #f0dfa0;
+    --gold-glow: rgba(201,168,76,0.3);
+    --cream: #fdf6e3;
+    --rose: #c8a0b4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--midnight);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    cursor: default;
+  }
+
+  /* ===== CANVAS STARS ===== */
+  #starCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1;
+  }
+
+  .section.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ===== ISLAMIC GEOMETRIC BG ===== */
+  .geo-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c9a84c' stroke-width='0.3' opacity='0.12'%3E%3Cpolygon points='60,5 75,25 95,25 80,42 87,65 60,52 33,65 40,42 25,25 45,25'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45,60,60)'/%3E%3Cpolygon points='60,20 70,45 95,45 75,60 83,85 60,70 37,85 45,60 25,45 50,45'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 120px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== SECTION 1 – OPENING ===== */
+  #s1 { z-index: 2; }
+
+  .moon-container {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    animation: moonFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .moon {
+    width: 90px; height: 90px;
+    position: relative;
+  }
+
+  .moon-outer {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f0dfa0, #c9a84c 50%, #8a6a1f);
+    box-shadow: 0 0 40px rgba(201,168,76,0.8), 0 0 80px rgba(201,168,76,0.4), 0 0 120px rgba(201,168,76,0.2);
+    animation: moonGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes moonGlow {
+    from { box-shadow: 0 0 30px rgba(201,168,76,0.7), 0 0 60px rgba(201,168,76,0.3); }
+    to { box-shadow: 0 0 50px rgba(201,168,76,1), 0 0 100px rgba(201,168,76,0.5), 0 0 150px rgba(201,168,76,0.2); }
+  }
+
+  .moon-cut {
+    position: absolute;
+    top: 8px; right: -5px;
+    width: 75px; height: 75px;
+    border-radius: 50%;
+    background: var(--midnight);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+  }
+
+  /* Lanterns */
+  .lantern {
+    position: absolute;
+    animation: lanternSway 4s ease-in-out infinite;
+  }
+
+  .lantern-body {
+    width: 22px; height: 35px;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.9) 0%, rgba(150,100,20,0.8) 100%);
+    border-radius: 4px 4px 8px 8px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 15px rgba(201,168,76,0.7), 0 0 30px rgba(201,168,76,0.3);
+    position: relative;
+  }
+
+  .lantern-body::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 2px; height: 18px;
+    background: var(--gold);
+  }
+
+  .lantern-body::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 50%;
+    transform: translateX(-50%);
+    width: 10px; height: 6px;
+    background: var(--gold);
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+  }
+
+  .lantern-top {
+    width: 26px; height: 8px;
+    background: var(--gold);
+    border-radius: 3px;
+    margin: 0 auto;
+    position: relative;
+    top: 0; left: -2px;
+  }
+
+  @keyframes lanternSway {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+
+  .l1 { top: 5%; left: 5%; animation-delay: 0s; }
+  .l2 { top: 3%; left: 20%; animation-delay: 0.8s; }
+  .l3 { top: 7%; right: 5%; animation-delay: 1.5s; }
+  .l4 { top: 15%; left: 3%; animation-delay: 0.4s; }
+
+  .s1-center {
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+    max-width: 600px;
+  }
+
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--gold-light);
+    text-shadow: 0 0 20px var(--gold-glow);
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+    animation: fadeInDown 2s ease forwards;
+  }
+
+  .s1-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: rgba(240,223,160,0.75);
+    font-style: italic;
+    margin-bottom: 50px;
+    animation: fadeInUp 2s ease 0.8s both;
+    letter-spacing: 2px;
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Gold line ornament */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 40px;
+    animation: fadeInUp 2s ease 1.2s both;
+  }
+
+  .ornament-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .ornament-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  /* Buttons */
+  .royal-btn {
+    display: inline-block;
+    padding: 16px 42px;
+    background: linear-gradient(135deg, #8a6a1f, #c9a84c, #e8c96d, #c9a84c, #8a6a1f);
+    background-size: 200% 100%;
+    color: #060b1a;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(0.75rem, 2.5vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(201,168,76,0.5), 0 4px 20px rgba(0,0,0,0.5);
+    transition: all 0.4s ease;
+    animation: fadeInUp 2s ease 1.5s both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .royal-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .royal-btn:hover::before { left: 100%; }
+  .royal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(201,168,76,0.8), 0 8px 30px rgba(0,0,0,0.6);
+  }
+
+  .royal-btn:active { transform: scale(0.97); }
+
+  /* ===== SECTION 2 – MESSAGE ===== */
+  #s2 { padding: 40px 20px; }
+
+  .msg-container {
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .msg-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    text-shadow: 0 0 15px var(--gold-glow);
+  }
+
+  .msg-line {
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    color: rgba(240,223,160,0.85);
+    line-height: 1.9;
+    font-style: italic;
+    margin: 8px 0;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .msg-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .msg-dua {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1rem, 2.8vw, 1.3rem);
+    color: var(--gold);
+    margin: 6px 0;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .msg-dua.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== SECTION 3 – CAKE ===== */
+  #s3 { overflow: hidden; }
+
+  .cake-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    padding: 20px;
+    width: 100%;
+  }
+
+  .cake-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 3.5vw, 1.8rem);
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px var(--gold-glow);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { text-shadow: 0 0 15px var(--gold-glow); }
+    50% { text-shadow: 0 0 35px rgba(201,168,76,0.8); }
+  }
+
+  /* SVG Cake */
+  .cake-wrap {
+    position: relative;
+    cursor: pointer;
+    width: 220px;
+    margin: 10px auto;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+  }
+
+  .cake-wrap:hover { filter: drop-shadow(0 0 30px rgba(201,168,76,0.7)); }
+
+  .tap-hint {
+    font-size: 0.85rem;
+    color: rgba(201,168,76,0.7);
+    margin-top: 8px;
+    letter-spacing: 2px;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Animals */
+  .animals {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+    justify-content: center;
+  }
+
+  .animal {
+    font-size: 2rem;
+    animation: animalBounce 2s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .animal:nth-child(2) { animation-delay: 0.4s; }
+  .animal:nth-child(3) { animation-delay: 0.8s; }
+  .animal:nth-child(4) { animation-delay: 1.2s; }
+  .animal:nth-child(5) { animation-delay: 0.6s; }
+
+  @keyframes animalBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+  }
+
+  .animal-hat {
+    font-size: 1.2rem;
+    margin-bottom: -8px;
+    filter: drop-shadow(0 0 3px var(--gold));
+  }
+
+  /* Cake popup */
+  .cake-popup {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, var(--navy), var(--deep-blue));
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 30px 35px;
+    text-align: center;
+    z-index: 100;
+    max-width: 90%;
+    width: 380px;
+    box-shadow: 0 0 40px rgba(201,168,76,0.4);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .cake-popup.show { transform: translate(-50%, -50%) scale(1); }
+  .cake-popup h3 {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+  }
+  .cake-popup p {
+    font-size: 1rem;
+    color: rgba(240,223,160,0.85);
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 99;
+  }
+  .popup-overlay.show { display: block; }
+
+  /* Sparkle burst */
+  .sparkle-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 200;
+  }
+  .spark {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: sparkFly 1.2s ease-out forwards;
+  }
+  @keyframes sparkFly {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* Knife animation */
+  .knife {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 50px; height: 8px;
+    background: linear-gradient(90deg, #888, #fff, #aaa);
+    transform-origin: left center;
+    z-index: 200;
+    display: none;
+    border-radius: 2px;
+  }
+
+  /* ===== SECTION 4 – CAR ===== */
+  #s4 { overflow: hidden; }
+
+  .car-scene {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+  }
+
+  .car-intro { display: block; }
+  .car-driving { display: none; }
+
+  .car-svg-wrap {
+    width: 280px;
+    margin: 15px auto;
+    animation: carDriveIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  @keyframes carDriveIn {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(0); }
+  }
+
+  .ribbon-text {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold);
+    font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+    letter-spacing: 2px;
+    margin: 5px 0 15px;
+  }
+
+  .journey-text {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: rgba(240,223,160,0.85);
+    font-style: italic;
+    margin: 10px 0 25px;
+  }
+
+  .btn-sequence { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+  /* Road driving scene */
+  .road-scene {
+    width: 100%;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+
+  .road {
+    width: 100%; height: 100%;
+    background: linear-gradient(to bottom, #1a1a2e 0%, #16213e 40%, #2d2d2d 40%, #1a1a1a 100%);
+  }
+
+  .road-line {
+    position: absolute;
+    bottom: 28%; left: 0;
+    width: 200%;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 40px, transparent 40px, transparent 80px);
+    animation: roadMove 0.8s linear infinite;
+  }
+
+  @keyframes roadMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-80px); }
+  }
+
+  .drive-car {
+    position: absolute;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 4rem;
+  }
+
+  /* ===== SECTION 5 – RESTAURANT ===== */
+  #s5 { overflow: hidden; }
+
+  .restaurant-scene {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Doors */
+  .doors-wrap {
+    width: 100%; height: 100%;
+    position: absolute;
+    display: flex;
+    align-items: stretch;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .door {
+    width: 50%; height: 100%;
+    background: linear-gradient(135deg, #1a0f00, #2d1f00, #1a0f00);
+    border: none;
+    transition: transform 2s cubic-bezier(0.77, 0, 0.175, 1);
+    position: relative;
+  }
+
+  .door::after {
+    content: '';
+    position: absolute;
+    top: 20%; bottom: 20%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+
+  .door-left { border-right: 2px solid var(--gold); transform-origin: left; }
+  .door-left::after { right: -1px; }
+  .door-right { border-left: 2px solid var(--gold); transform-origin: right; }
+  .door-right::after { left: -1px; }
+
+  /* Door patterns */
+  .door-left::before, .door-right::before {
+    content: '✦';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  .door-left.open { transform: perspective(1200px) rotateY(-90deg); }
+  .door-right.open { transform: perspective(1200px) rotateY(90deg); }
+
+  /* Restaurant interior */
+  .restaurant-interior {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(ellipse at center, rgba(80,40,0,0.4) 0%, transparent 70%);
+  }
+
+  .silhouette {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: none;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.5));
+  }
+
+  .final-lines {
+    max-width: 620px;
+    text-align: center;
+  }
+
+  .final-line {
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    color: rgba(240,223,160,0.9);
+    font-style: italic;
+    line-height: 1.9;
+    margin: 6px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .final-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .final-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 3.5vw, 1.6rem);
+    color: var(--gold-light);
+    margin-top: 25px;
+    text-shadow: 0 0 20px var(--gold-glow);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+
+  .final-title.visible { opacity: 1; }
+
+  /* Final glow */
+  .final-glow {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.8) 0%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1000;
+    transition: opacity 1.5s ease;
+  }
+
+  .final-glow.show { opacity: 1; }
+  .final-glow.fade { opacity: 0; }
+
+  /* ===== PARTICLES ===== */
+  .particle {
+    position: fixed;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+  }
+
+  /* ===== SCROLLABLE inner ===== */
+  .scroll-inner {
+    width: 100%;
+    max-height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+  }
+
+  /* ===== DOOR OPENING CTA ===== */
+  .door-cta {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    text-align: center;
+    pointer-events: all;
+  }
+
+  .door-cta p {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  /* Candle flicker */
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: scaleY(1) translateX(0); }
+    25% { opacity: 0.8; transform: scaleY(0.9) translateX(-1px); }
+    75% { opacity: 0.9; transform: scaleY(1.05) translateX(1px); }
+  }
+
+  /* Responsive fixes */
+  @media (max-height: 600px) {
+    .moon-container { display: none; }
+    .l1, .l4 { display: none; }
+  }
+
+  @media (max-width: 400px) {
+    .royal-btn { padding: 14px 28px; }
+    .animals .animal { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starCanvas"></canvas>
+<div class="geo-bg"></div>
+<div class="final-glow" id="finalGlow"></div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popupOverlay" onclick="closeCakePopup()"></div>
+<div class="cake-popup" id="cakePopup">
+  <h3>🤍 With all my heart…</h3>
+  <p>May every slice of this moment carry joy, warmth, and the light of Allah's blessings. You deserve everything beautiful this world holds, my princess.</p>
+  <br>
+  <button class="royal-btn" style="font-size:0.75rem;padding:12px 25px;" onclick="closeCakePopup()">Click For Your Gift 🎁</button>
+</div>
+
+<!-- ===== SECTION 1 – OPENING ===== -->
+<div id="s1" class="section active">
+  <!-- Lanterns -->
+  <div class="lantern l1"><div class="lantern-top"></div><div class="lantern-body"></div></div>
+  <div class="lantern l2"><div class="lantern-top"></div><div class="lantern-body"></div></div>
+  <div class="lantern l3"><div class="lantern-top"></div><div class="lantern-body"></div></div>
+  <div class="lantern l4"><div class="lantern-top"></div><div class="lantern-body"></div></div>
+
+  <!-- Moon -->
+  <div class="moon-container">
+    <div class="moon">
+      <div class="moon-outer"></div>
+      <div class="moon-cut"></div>
+    </div>
+  </div>
+
+  <div class="s1-center">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+    <div class="s1-sub">"In this blessed month… a queen was born."</div>
+    <button class="royal-btn" onclick="enterSite()">Enter, My Queen 👑</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 2 – MESSAGE ===== -->
+<div id="s2" class="section">
+  <div class="scroll-inner">
+    <div class="msg-container">
+      <div class="msg-title">A Letter From My Heart</div>
+      <div class="ornament" style="margin-bottom:25px;">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+
+      <p class="msg-line">In the quiet of this Ramadan night, beneath a sky full of stars…</p>
+      <p class="msg-line">I find myself overwhelmed by gratitude — for you.</p>
+      <p class="msg-line">You came into this world as a noor, a light that does not dim.</p>
+      <p class="msg-line">Your presence carries a sakoon I have never found anywhere else.</p>
+      <p class="msg-line">You are not just beautiful — you are a blessing. A quiet, steady kind of grace.</p>
+      <p class="msg-line">The kind of woman that poets wrote of, and hearts ached for.</p>
+
+      <div class="ornament" style="margin:20px 0;"><div class="ornament-line"></div><div class="ornament-diamond"></div><div class="ornament-line"></div></div>
+
+      <p class="msg-dua">اللهم احفظها وأسعدها وبارك في عمرها وحياتها</p>
+      <p class="msg-line" style="font-size:0.9rem;color:rgba(201,168,76,0.7);">"O Allah, protect her, grant her happiness, and bless her life."</p>
+
+      <div class="ornament" style="margin:20px 0;"><div class="ornament-line"></div><div class="ornament-diamond"></div><div class="ornament-line"></div></div>
+
+      <p class="msg-line">May Allah wrap your heart in ease when the world feels heavy.</p>
+      <p class="msg-line">May every dua you've ever whispered in sujood be answered with more than you imagined.</p>
+      <p class="msg-line">May your smile never fade, and may your eyes always hold that gentle light.</p>
+      <p class="msg-line">You are 20 years of someone's greatest blessing — and you are mine.</p>
+
+      <div class="ornament" style="margin:25px 0;"><div class="ornament-line"></div><div class="ornament-diamond"></div><div class="ornament-line"></div></div>
+
+      <button class="royal-btn" onclick="goToSection('s3')">Click Here Darling ❤️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3 – CAKE ===== -->
+<div id="s3" class="section">
+  <div class="cake-scene">
+    <div class="cake-title">Happy Birthday My Little Princess Roshni 🎂</div>
+
+    <div class="animals">
+      <div class="animal"><div class="animal-hat">🎩</div>🐱</div>
+      <div class="animal"><div class="animal-hat">🎩</div>🐰</div>
+      <div class="animal"><div class="animal-hat">🎩</div>🐣</div>
+      <div class="animal"><div class="animal-hat">🎩</div>🐱</div>
+      <div class="animal"><div class="animal-hat">🎩</div>🐰</div>
+    </div>
+
+    <!-- SVG Cake -->
+    <div class="cake-wrap" id="cakeWrap" onclick="cakeTap()">
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Candle -->
+        <rect x="105" y="30" width="10" height="35" rx="2" fill="#c9a84c"/>
+        <text x="110" y="45" text-anchor="middle" font-size="11" fill="#0a1128" font-family="Cinzel Decorative" font-weight="bold">20</text>
+        <!-- Flame -->
+        <ellipse cx="110" cy="26" rx="6" ry="9" fill="#f5a623" opacity="0.9">
+          <animateTransform attributeName="transform" type="translate" values="0,0;-1,0;1,-1;0,0" dur="0.3s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="110" cy="28" rx="3" ry="5" fill="#fff7a1"/>
+        <!-- Top tier -->
+        <ellipse cx="110" cy="78" rx="38" ry="10" fill="#1e3a5f"/>
+        <rect x="72" y="68" width="76" height="20" rx="4" fill="#1a3356"/>
+        <ellipse cx="110" cy="68" rx="38" ry="10" fill="#2a4a7a"/>
+        <!-- Gold band top -->
+        <rect x="72" y="74" width="76" height="5" fill="#c9a84c" opacity="0.6"/>
+        <!-- Mid tier -->
+        <ellipse cx="110" cy="105" rx="48" ry="12" fill="#1e3a5f"/>
+        <rect x="62" y="93" width="96" height="24" rx="4" fill="#1a3356"/>
+        <ellipse cx="110" cy="93" rx="48" ry="12" fill="#2a4a7a"/>
+        <rect x="62" y="100" width="96" height="6" fill="#c9a84c" opacity="0.5"/>
+        <!-- Stars deco -->
+        <text x="82" y="112" font-size="10" fill="#c9a84c">✦</text>
+        <text x="130" y="112" font-size="10" fill="#c9a84c">✦</text>
+        <text x="106" y="110" font-size="10" fill="#e8c96d">★</text>
+        <!-- Bottom tier -->
+        <ellipse cx="110" cy="140" rx="60" ry="14" fill="#1e3a5f"/>
+        <rect x="50" y="126" width="120" height="28" rx="4" fill="#1a3356"/>
+        <ellipse cx="110" cy="126" rx="60" ry="14" fill="#2a4a7a"/>
+        <rect x="50" y="134" width="120" height="7" fill="#c9a84c" opacity="0.5"/>
+        <!-- Rose decorations -->
+        <circle cx="75" cy="145" r="5" fill="#c8a0b4" opacity="0.8"/>
+        <circle cx="145" cy="145" r="5" fill="#c8a0b4" opacity="0.8"/>
+        <circle cx="110" cy="148" r="6" fill="#c8a0b4" opacity="0.9"/>
+        <!-- Plate -->
+        <ellipse cx="110" cy="168" rx="70" ry="14" fill="#2a4a7a" opacity="0.7"/>
+        <ellipse cx="110" cy="165" rx="68" ry="10" fill="#1a3356"/>
+        <ellipse cx="110" cy="162" rx="65" ry="7" fill="#c9a84c" opacity="0.3"/>
+        <!-- Glow -->
+        <ellipse cx="110" cy="80" rx="35" ry="6" fill="#c9a84c" opacity="0.1"/>
+      </svg>
+    </div>
+
+    <p class="tap-hint">✦ Tap the cake to cut ✦</p>
+
+    <div style="margin-top:15px;display:flex;flex-direction:column;gap:10px;align-items:center;">
+      <button class="royal-btn" onclick="playCelebrate()">Click to Celebrate 🎉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4 – CAR ===== -->
+<div id="s4" class="section">
+  <div class="car-scene">
+
+    <!-- Intro state -->
+    <div id="carIntro">
+      <div class="ribbon-text">✦ A Royal Gift Awaits You ✦</div>
+      <div class="car-svg-wrap" id="carSvg">
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg">
+          <!-- Car body -->
+          <rect x="20" y="75" width="240" height="45" rx="8" fill="#1a3356"/>
+          <rect x="50" y="45" width="160" height="40" rx="12" fill="#2a4a7a"/>
+          <!-- Windows -->
+          <rect x="65" y="52" width="55" height="28" rx="6" fill="#4a90d4" opacity="0.6"/>
+          <rect x="130" y="52" width="55" height="28" rx="6" fill="#4a90d4" opacity="0.6"/>
+          <!-- Gold trim -->
+          <rect x="20" y="90" width="240" height="4" fill="#c9a84c" opacity="0.8"/>
+          <rect x="50" y="82" width="160" height="2" fill="#c9a84c" opacity="0.5"/>
+          <!-- Wheels -->
+          <circle cx="70" cy="120" r="18" fill="#0a0a1a"/>
+          <circle cx="70" cy="120" r="12" fill="#1a1a2e"/>
+          <circle cx="70" cy="120" r="6" fill="#c9a84c"/>
+          <circle cx="210" cy="120" r="18" fill="#0a0a1a"/>
+          <circle cx="210" cy="120" r="12" fill="#1a1a2e"/>
+          <circle cx="210" cy="120" r="6" fill="#c9a84c"/>
+          <!-- Headlights -->
+          <ellipse cx="255" cy="88" rx="8" ry="5" fill="#fff7a0" opacity="0.9"/>
+          <ellipse cx="25" cy="88" rx="8" ry="5" fill="#fff0b0" opacity="0.7"/>
+          <!-- Ribbon -->
+          <path d="M130,45 Q140,35 150,45" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          <path d="M130,45 L100,30 M150,45 L180,30" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+          <circle cx="140" cy="32" r="5" fill="#c9a84c"/>
+          <!-- Stars -->
+          <text x="85" y="74" font-size="12" fill="#c9a84c">✦</text>
+          <text x="145" y="74" font-size="12" fill="#c9a84c">✦</text>
+        </svg>
+      </div>
+
+      <p class="journey-text">"Your journey with me begins today."</p>
+
+      <div class="btn-sequence" id="btnSequence">
+        <button class="royal-btn" id="btn1" onclick="showBtn2()">Take the Keys 🔑</button>
+        <button class="royal-btn" id="btn2" style="display:none;opacity:0;transition:opacity 0.6s;" onclick="showBtn3()">Enter the Car 🚪</button>
+        <button class="royal-btn" id="btn3" style="display:none;opacity:0;transition:opacity 0.6s;" onclick="startDriving()">Drive With Me 🚗</button>
+      </div>
+    </div>
+
+    <!-- Driving state -->
+    <div id="carDriving" style="display:none;width:100%;text-align:center;">
+      <p class="ribbon-text" style="margin-bottom:10px;">✦ A night to remember… ✦</p>
+      <div class="road-scene">
+        <div class="road"></div>
+        <div class="road-line"></div>
+        <div class="drive-car">🚗</div>
+      </div>
+      <p class="journey-text" style="margin-top:12px;font-size:1rem;">Arriving at the most special place…</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== SECTION 5 – RESTAURANT ===== -->
+<div id="s5" class="section">
+  <div class="restaurant-scene">
+
+    <!-- Doors -->
+    <div class="doors-wrap" id="doorsWrap">
+      <div class="door door-left" id="doorLeft"></div>
+      <div class="door door-right" id="doorRight"></div>
+      <div class="door-cta" id="doorCta">
+        <p>A door holds the most beautiful moment…</p>
+        <button class="royal-btn" onclick="openDoors()">Open the Door 🚪</button>
+      </div>
+    </div>
+
+    <!-- Interior -->
+    <div class="restaurant-interior" id="restaurantInterior">
+      <div class="silhouette" id="silhouette">🕌</div>
+
+      <div class="final-lines" id="finalLines">
+        <p class="final-line">"In a world full of noise… Allah gave me you as my peace."</p>
+        <p class="final-line">"Your smile is my sakoon. Your heart carries a noor I never knew I needed."</p>
+        <p class="final-line">"I don't promise you a perfect life…"</p>
+        <p class="final-line">"But I promise you a safe one."</p>
+        <p class="final-line">"This Ramadan, my biggest dua is for you."</p>
+        <p class="final-line">"You are not just my princess…"</p>
+        <p class="final-line">"You are my blessing… My responsibility… My home."</p>
+
+        <div class="ornament" style="margin:20px 0;opacity:0;transition:opacity 1s;" id="finalOrnament">
+          <div class="ornament-line"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-line"></div>
+        </div>
+
+        <div class="final-title" id="finalTitle">
+          Happy 20th Birthday, Roshni 🤍<br>
+          <span style="font-size:0.75em;font-family:'Amiri',serif;">May Allah grant you a life full of light.</span>
+        </div>
+
+        <div style="margin-top:30px;opacity:0;transition:opacity 1s;" id="finalBtnWrap">
+          <button class="royal-btn" onclick="finalGlow()">Forever With You ❤️</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" src="background.mp3" loop></audio>
+<audio id="emotionalMusic" src="emotional.mp3" loop></audio>
+<audio id="birthdayMusic" src="birthday.mp3"></audio>
+
+<script>
+// ===== AUDIO SYSTEM =====
+const audios = {
+  bg: document.getElementById('bgMusic'),
+  emotional: document.getElementById('emotionalMusic'),
+  birthday: document.getElementById('birthdayMusic')
+};
+
+function stopAll() {
+  Object.values(audios).forEach(a => {
+    a.pause();
+    a.currentTime = 0;
+  });
+}
+
+function playAudio(key, volume = 0.7) {
+  stopAll();
+  audios[key].volume = volume;
+  audios[key].play().catch(() => {});
+}
+
+// ===== STARS CANVAS =====
+const canvas = document.getElementById('starCanvas');
+const ctx = canvas.getContext('2d');
+let stars = [], particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  initStars();
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.2,
+      alpha: Math.random(),
+      speed: Math.random() * 0.005 + 0.001
+    });
+  }
+}
+
+function initParticles() {
+  particles = [];
+  for (let i = 0; i < 30; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 1,
+      alpha: 0,
+      targetAlpha: Math.random() * 0.6 + 0.1,
+      vy: -(Math.random() * 0.3 + 0.1),
+      vx: (Math.random() - 0.5) * 0.2,
+      life: 0,
+      maxLife: Math.random() * 300 + 200
+    });
+  }
+}
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Stars
+  stars.forEach(s => {
+    s.alpha += s.speed;
+    if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${s.alpha * 0.7})`;
+    ctx.fill();
+  });
+
+  // Particles (golden dust)
+  particles.forEach((p, i) => {
+    p.life++;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.alpha = p.life < 60 ? (p.life / 60) * p.targetAlpha : p.life > p.maxLife - 60 ? ((p.maxLife - p.life) / 60) * p.targetAlpha : p.targetAlpha;
+
+    if (p.life >= p.maxLife) {
+      particles[i] = {
+        x: Math.random() * canvas.width,
+        y: canvas.height + 10,
+        r: Math.random() * 2 + 1,
+        alpha: 0,
+        targetAlpha: Math.random() * 0.5 + 0.1,
+        vy: -(Math.random() * 0.4 + 0.15),
+        vx: (Math.random() - 0.5) * 0.3,
+        life: 0,
+        maxLife: Math.random() * 300 + 200
+      };
+      return;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${p.alpha})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animateCanvas);
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+initParticles();
+animateCanvas();
+
+// ===== SECTION TRANSITIONS =====
+function goToSection(id, callback) {
+  const current = document.querySelector('.section.active');
+  if (current) {
+    current.style.opacity = '0';
+    current.style.pointerEvents = 'none';
+    setTimeout(() => {
+      current.classList.remove('active');
+    }, 1200);
+  }
+
+  setTimeout(() => {
+    const next = document.getElementById(id);
+    next.classList.add('active');
+    if (callback) callback();
+  }, 800);
+}
+
+// ===== SECTION 1 =====
+function enterSite() {
+  playAudio('bg', 0.6);
+  goToSection('s2', startMessageAnimation);
+}
+
+// ===== SECTION 2 – Message animation =====
+function startMessageAnimation() {
+  const lines = document.querySelectorAll('#s2 .msg-line, #s2 .msg-dua');
+  lines.forEach((el, i) => {
+    setTimeout(() => {
+      el.classList.add('visible');
+    }, i * 350);
+  });
+}
+
+// ===== SECTION 3 – Cake =====
+let cakeCut = false;
+let celebratePlayed = false;
+
+function playCelebrate() {
+  if (!celebratePlayed) {
+    celebratePlayed = true;
+    playAudio('birthday', 0.8);
+    // After birthday song ends (or 30s), we'll let it play
+  }
+}
+
+function cakeTap() {
+  if (cakeCut) return;
+  cakeCut = true;
+
+  // Sparkle burst
+  const cakeEl = document.getElementById('cakeWrap');
+  const rect = cakeEl.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  createSparkles(cx, cy, 30);
+
+  // Brief shake
+  cakeEl.style.animation = 'shake 0.4s ease';
+  setTimeout(() => { cakeEl.style.animation = ''; }, 400);
+
+  // Show popup
+  setTimeout(() => {
+    document.getElementById('popupOverlay').classList.add('show');
+    document.getElementById('cakePopup').classList.add('show');
+  }, 600);
+}
+
+function createSparkles(cx, cy, count) {
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const angle = (i / count) * Math.PI * 2;
+    const dist = 60 + Math.random() * 80;
+    s.style.cssText = `left:${cx}px;top:${cy}px;--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px;background:${Math.random()>0.5?'#c9a84c':'#e8c96d'};animation-delay:${Math.random()*0.3}s;`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1600);
+  }
+}
+
+function closeCakePopup() {
+  document.getElementById('popupOverlay').classList.remove('show');
+  document.getElementById('cakePopup').classList.remove('show');
+  setTimeout(() => goToSection('s4'), 300);
+}
+
+// ===== SECTION 4 – Car =====
+let btn2Shown = false, btn3Shown = false;
+
+function showBtn2() {
+  if (btn2Shown) return;
+  btn2Shown = true;
+  const b = document.getElementById('btn2');
+  b.style.display = 'block';
+  setTimeout(() => b.style.opacity = '1', 50);
+  document.getElementById('btn1').style.opacity = '0.5';
+  document.getElementById('btn1').style.pointerEvents = 'none';
+}
+
+function showBtn3() {
+  if (btn3Shown) return;
+  btn3Shown = true;
+  const b = document.getElementById('btn3');
+  b.style.display = 'block';
+  setTimeout(() => b.style.opacity = '1', 50);
+  document.getElementById('btn2').style.opacity = '0.5';
+  document.getElementById('btn2').style.pointerEvents = 'none';
+}
+
+function startDriving() {
+  playAudio('bg', 0.5);
+  document.getElementById('carIntro').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('carIntro').style.display = 'none';
+    document.getElementById('carDriving').style.display = 'block';
+  }, 500);
+
+  // After 5 seconds, go to restaurant
+  setTimeout(() => {
+    goToSection('s5');
+  }, 5000);
+}
+
+// ===== SECTION 5 – Restaurant =====
+function openDoors() {
+  document.getElementById('doorLeft').classList.add('open');
+  document.getElementById('doorRight').classList.add('open');
+  document.getElementById('doorCta').style.opacity = '0';
+  document.getElementById('doorCta').style.pointerEvents = 'none';
+
+  playAudio('emotional', 0.7);
+
+  setTimeout(() => {
+    document.getElementById('doorsWrap').style.pointerEvents = 'none';
+    showSilhouette();
+  }, 2200);
+}
+
+function showSilhouette() {
+  const sil = document.getElementById('silhouette');
+  sil.style.transition = 'opacity 1.5s ease';
+  sil.style.opacity = '1';
+
+  setTimeout(() => startFinalLines(), 1000);
+}
+
+function startFinalLines() {
+  const lines = document.querySelectorAll('#s5 .final-line');
+  lines.forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), i * 800);
+  });
+
+  const totalDelay = lines.length * 800 + 800;
+
+  setTimeout(() => {
+    document.getElementById('finalOrnament').style.opacity = '1';
+  }, totalDelay);
+
+  setTimeout(() => {
+    document.getElementById('finalTitle').classList.add('visible');
+  }, totalDelay + 600);
+
+  setTimeout(() => {
+    document.getElementById('finalBtnWrap').style.opacity = '1';
+  }, totalDelay + 1400);
+}
+
+function finalGlow() {
+  const glow = document.getElementById('finalGlow');
+  glow.classList.add('show');
+  // Create sparkles across screen
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => {
+      createSparkles(
+        Math.random() * window.innerWidth,
+        Math.random() * window.innerHeight,
+        5
+      );
+    }, i * 80);
+  }
+  setTimeout(() => {
+    glow.classList.remove('show');
+    glow.classList.add('fade');
+  }, 3000);
+}
+
+// ===== SHAKE KEYFRAME VIA JS =====
+const style = document.createElement('style');
+style.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }`;
+document.head.appendChild(style);
+
+// ===== INIT S4 =====
+// Trigger car animation when section becomes active
+const s4Observer = new MutationObserver(() => {
+  if (document.getElementById('s4').classList.contains('active')) {
+    // Re-trigger animation
+    const carSvg = document.getElementById('carSvg');
+    if (carSvg) {
+      carSvg.style.animation = 'none';
+      setTimeout(() => { carSvg.style.animation = 'carDriveIn 1.5s cubic-bezier(0.25,0.46,0.45,0.94) forwards'; }, 10);
+    }
+    playAudio('bg', 0.5);
+  }
+});
+s4Observer.observe(document.getElementById('s4'), { attributes: true, attributeFilter: ['class'] });
+</script>
+</body>
+</html>
